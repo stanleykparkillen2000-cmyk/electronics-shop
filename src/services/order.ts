@@ -1,6 +1,6 @@
 import { createClient } from '@/supabase/server';
 import { generateOrderNumber } from '@/utils';
-import type { Order, OrderItem } from '@/types';
+import type { Order } from '@/types';
 
 export const orderService = {
   async createOrder(

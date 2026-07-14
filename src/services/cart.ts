@@ -1,11 +1,10 @@
 import { createClient } from '@/supabase/server';
-import type { CartItem } from '@/types';
 
 export const cartService = {
   async getOrCreateCart(userId: string) {
     const client = await createClient();
 
-    let cart = await client
+    const cart = await client
       .from('shopping_cart')
       .select('*')
       .eq('user_id', userId)

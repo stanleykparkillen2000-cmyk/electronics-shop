@@ -12,7 +12,7 @@ export type User = {
 
 export type AuthUser = {
   id: string;
-  email: string;
+  email?: string;
   user_metadata?: {
     full_name?: string;
     avatar_url?: string;
