@@ -24,22 +24,22 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Company */}
           <div>
-            <h4 className="text-lg font-bold mb-4">ElectroShop</h4>
+            <h4 className="text-lg font-bold mb-4">TechRwanda</h4>
             <p className="text-sm text-muted-foreground mb-4">
-              Your trusted source for premium electronics and gadgets.
+              Your trusted source for premium electronics in Rwanda.
             </p>
             <div className="flex flex-col gap-2 text-sm">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
-                <span>123 Tech Street, City</span>
+                <span>KG 11 Ave, Kigali, Rwanda</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>+250 788 123 456</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                <span>support@electroshop.com</span>
+                <span>support@techrwanda.rw</span>
               </div>
             </div>
           </div>
@@ -104,7 +104,7 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-muted-foreground">
-          <p>&copy; 2024 ElectroShop. All rights reserved.</p>
+          <p>&copy; 2024 TechRwanda. All rights reserved.</p>
           <div className="flex gap-4 mt-4 md:mt-0">
             <a href="#" className="hover:text-primary">
               Twitter

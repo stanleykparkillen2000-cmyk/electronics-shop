@@ -13,10 +13,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-6">
               <h1 className="text-5xl md:text-6xl font-bold leading-tight">
-                Premium Electronics for Every Need
+                Premium Electronics Delivered Across Rwanda
               </h1>
               <p className="text-xl text-muted-foreground">
-                Discover the latest gadgets, phones, laptops, and accessories from top brands worldwide.
+                Discover the latest gadgets, phones, laptops, and accessories from top brands. Fast delivery to Kigali and all provinces.
               </p>
               <div className="flex gap-4">
                 <Link href="/products">
@@ -44,8 +44,8 @@ export default function Home() {
           <h2 className="text-4xl font-bold mb-12 text-center">Why Choose Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Zap, title: 'Fast Shipping', description: 'Free shipping on orders over $100' },
-              { icon: Shield, title: 'Secure Payment', description: 'Safe and encrypted transactions' },
+              { icon: Zap, title: 'Fast Delivery', description: 'Free delivery on orders over RWF 100,000' },
+              { icon: Shield, title: 'Secure Payment', description: 'Pay with MTN MoMo, Airtel Money or card' },
               { icon: Truck, title: 'Easy Returns', description: '30-day money-back guarantee' },
               { icon: RotateCcw, title: '24/7 Support', description: 'Customer support available anytime' },
             ].map((feature, i) => {

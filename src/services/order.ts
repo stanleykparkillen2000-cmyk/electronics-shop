@@ -18,30 +18,37 @@ export const orderService = {
       shipping: number;
       discount?: number;
     },
-    shippingAddressId: string,
-    notes?: string
+    shippingAddressId: string | null,
+    notes?: string,
+    guestAddress?: Record<string, string>
   ) {
     const client = await createClient();
 
     const orderNumber = generateOrderNumber();
     const total = totals.subtotal + totals.tax + totals.shipping - (totals.discount || 0);
 
+    const orderInsert: Record<string, unknown> = {
+      order_number: orderNumber,
+      user_id: userId,
+      subtotal: totals.subtotal,
+      tax: totals.tax,
+      shipping: totals.shipping,
+      discount: totals.discount || 0,
+      total,
+      notes: notes || (guestAddress ? JSON.stringify(guestAddress) : null),
+      status: 'pending',
+      payment_status: 'pending',
+    };
+
+    // Only set shipping_address_id if it's a valid non-null value
+    if (shippingAddressId) {
+      orderInsert.shipping_address_id = shippingAddressId;
+    }
+
     // Create order
     const { data: orderData, error: orderError } = await client
       .from('orders')
-      .insert({
-        order_number: orderNumber,
-        user_id: userId,
-        shipping_address_id: shippingAddressId,
-        subtotal: totals.subtotal,
-        tax: totals.tax,
-        shipping: totals.shipping,
-        discount: totals.discount || 0,
-        total,
-        notes,
-        status: 'pending',
-        payment_status: 'pending',
-      })
+      .insert(orderInsert)
       .select()
       .single();
 

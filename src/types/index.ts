@@ -51,15 +51,18 @@ export type Product = {
   description: string;
   category_id: string;
   category?: Category;
+  category_name?: string;
   brand: string;
   price: number;
   discount_percentage?: number;
   discount_price?: number;
   stock_quantity: number;
   rating: number;
+  average_rating?: number;
   review_count: number;
   specifications: ProductSpecification[];
   images: ProductImage[];
+  primary_image_url?: string;
   is_available: boolean;
   created_at: string;
   updated_at: string;
@@ -68,9 +71,12 @@ export type Product = {
 // Shopping Cart Types
 export type CartItem = {
   product_id: string;
-  product: Product;
+  name: string;
+  price: number;
+  discount_price?: number;
+  image_url?: string;
   quantity: number;
-  added_at: string;
+  added_at?: string;
 };
 
 export type Cart = {

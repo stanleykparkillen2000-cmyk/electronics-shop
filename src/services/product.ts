@@ -14,7 +14,8 @@ export const productService = {
   }) {
     const client = await createClient();
 
-    let query = client.from('products').select('*');
+    let query = client.from('products').select('*, product_images(image_url, is_primary)');
+
 
     if (filters?.category_id) {
       query = query.eq('category_id', filters.category_id);

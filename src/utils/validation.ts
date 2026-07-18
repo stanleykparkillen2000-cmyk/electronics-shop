@@ -53,8 +53,8 @@ export const AddressSchema = z.object({
   phone: z.string().min(10, 'Invalid phone number'),
   street_address: z.string().min(5, 'Street address is required'),
   city: z.string().min(2, 'City is required'),
-  state: z.string().min(2, 'State is required'),
-  postal_code: z.string().min(3, 'Postal code is required'),
+  state: z.string().min(2, 'District is required'),
+  postal_code: z.string().optional(),
   country: z.string().min(2, 'Country is required'),
   is_default: z.boolean().optional(),
 });
@@ -68,6 +68,7 @@ export const CreateProductSchema = z.object({
   price: z.number().positive('Price must be positive'),
   discount_percentage: z.number().min(0).max(100).optional(),
   stock_quantity: z.number().int().min(0, 'Stock quantity must be positive'),
+  image_url: z.string().url('Invalid URL').optional().or(z.literal('')),
 });
 
 // Review Schemas
@@ -84,8 +85,8 @@ export const CheckoutSchema = z.object({
   phone: z.string().min(10, 'Invalid phone number'),
   street_address: z.string().min(5, 'Street address is required'),
   city: z.string().min(2, 'City is required'),
-  state: z.string().min(2, 'State is required'),
-  postal_code: z.string().min(3, 'Postal code is required'),
+  state: z.string().min(2, 'District is required'),
+  postal_code: z.string().optional(),
   country: z.string().min(2, 'Country is required'),
   notes: z.string().optional(),
 });

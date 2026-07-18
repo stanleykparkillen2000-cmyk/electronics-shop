@@ -2,9 +2,9 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CartItem, Cart } from '@/types';
 
-const TAX_RATE = 0.08;
-const FREE_SHIPPING_THRESHOLD = 100;
-const SHIPPING_COST = 10;
+const TAX_RATE = 0.18; // Rwanda VAT rate
+const FREE_SHIPPING_THRESHOLD = 100000; // RWF 100,000
+const SHIPPING_COST = 5000; // RWF 5,000
 
 interface CartStore {
   items: CartItem[];
@@ -27,8 +27,8 @@ export const useCartStore = create<CartStore>()(
 
       addItem: (item: CartItem) => {
         set((state) => {
-          const existingItem = state.items.find((i) => i.product_id === item.product_id);
-          if (existingItem) {
+          const existing = state.items.find((i) => i.product_id === item.product_id);
+          if (existing) {
             return {
               items: state.items.map((i) =>
                 i.product_id === item.product_id
@@ -48,6 +48,10 @@ export const useCartStore = create<CartStore>()(
       },
 
       updateQuantity: (productId: string, quantity: number) => {
+        if (quantity <= 0) {
+          get().removeItem(productId);
+          return;
+        }
         set((state) => ({
           items: state.items.map((i) =>
             i.product_id === productId ? { ...i, quantity } : i
@@ -55,20 +59,15 @@ export const useCartStore = create<CartStore>()(
         }));
       },
 
-      clearCart: () => {
-        set({ items: [] });
-      },
+      clearCart: () => set({ items: [] }),
 
-      getSubtotal: () => {
-        return get().items.reduce((total, item) => {
-          const price = item.product.discount_price || item.product.price;
+      getSubtotal: () =>
+        get().items.reduce((total, item) => {
+          const price = item.discount_price ?? item.price;
           return total + price * item.quantity;
-        }, 0);
-      },
+        }, 0),
 
-      getTax: () => {
-        return Math.round(get().getSubtotal() * TAX_RATE * 100) / 100;
-      },
+      getTax: () => Math.round(get().getSubtotal() * TAX_RATE * 100) / 100,
 
       getShipping: () => {
         const subtotal = get().getSubtotal();
@@ -76,15 +75,12 @@ export const useCartStore = create<CartStore>()(
       },
 
       getTotal: () => {
-        const subtotal = get().getSubtotal();
-        const tax = get().getTax();
-        const shipping = get().getShipping();
-        return Math.round((subtotal + tax + shipping) * 100) / 100;
+        const { getSubtotal, getTax, getShipping } = get();
+        return Math.round((getSubtotal() + getTax() + getShipping()) * 100) / 100;
       },
 
-      getItemCount: () => {
-        return get().items.reduce((count, item) => count + item.quantity, 0);
-      },
+      getItemCount: () =>
+        get().items.reduce((count, item) => count + item.quantity, 0),
 
       getCart: () => ({
         items: get().items,
@@ -94,9 +90,6 @@ export const useCartStore = create<CartStore>()(
         total: get().getTotal(),
       }),
     }),
-    {
-      name: 'cart-storage',
-      version: 1,
-    }
+    { name: 'cart-storage', version: 1 }
   )
 );

@@ -1,123 +1,89 @@
-import { createClient } from '@/supabase/server';
 import { createClient as createBrowserClient } from '@/supabase/client';
 
+// All methods use the browser client so this service works in both
+// client components and server components (via API routes).
 export const authService = {
   async signUp(email: string, password: string, full_name: string) {
-    const client = await createClient();
-
+    const client = createBrowserClient();
     const { data, error } = await client.auth.signUp({
       email,
       password,
-      options: {
-        data: {
-          full_name,
-        },
-      },
+      options: { data: { full_name } },
     });
-
     if (error) throw error;
     return data;
   },
 
   async signIn(email: string, password: string) {
-    const client = await createClient();
-
-    const { data, error } = await client.auth.signInWithPassword({
-      email,
-      password,
-    });
-
+    const client = createBrowserClient();
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
     if (error) throw error;
     return data;
   },
 
   async signOut() {
-    const client = await createClient();
-
+    const client = createBrowserClient();
     const { error } = await client.auth.signOut();
-
     if (error) throw error;
   },
 
   async getCurrentUser() {
-    const client = await createClient();
-
-    const {
-      data: { user },
-      error,
-    } = await client.auth.getUser();
-
+    const client = createBrowserClient();
+    const { data: { user }, error } = await client.auth.getUser();
     if (error) throw error;
     return user;
   },
 
   async getUserProfile(userId: string) {
-    const client = await createClient();
-
+    const client = createBrowserClient();
     const { data, error } = await client
       .from('profiles')
-      .select('*')
+      .select('*, roles(name)')
       .eq('id', userId)
       .single();
-
     if (error) throw error;
-    return data;
+    if (!data) return null;
+    const roleName = (data.roles as { name: string } | null)?.name ?? 'user';
+    return { ...data, role: roleName } as unknown as import('@/types').User;
   },
 
   async updateProfile(userId: string, updates: { full_name?: string; phone?: string; bio?: string }) {
-    const client = await createClient();
-
+    const client = createBrowserClient();
     const { data, error } = await client
       .from('profiles')
       .update(updates)
       .eq('id', userId)
       .select()
       .single();
-
     if (error) throw error;
     return data;
   },
 
   async forgotPassword(email: string) {
-    const client = await createClient();
-
-    const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: `${process.env.NEXT_PUBLIC_API_URL}/auth/reset-password`,
-    });
-
+    const client = createBrowserClient();
+    const redirectTo = typeof window !== 'undefined'
+      ? `${window.location.origin}/auth/reset-password`
+      : `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/auth/reset-password`;
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
     if (error) throw error;
   },
 
   async resetPassword(password: string) {
-    const client = await createClient();
-
-    const { data, error } = await client.auth.updateUser({
-      password,
-    });
-
+    const client = createBrowserClient();
+    const { data, error } = await client.auth.updateUser({ password });
     if (error) throw error;
     return data;
   },
 
-  async changePassword(oldPassword: string, newPassword: string) {
-    const client = await createClient();
-
-    // First, verify the old password by attempting to sign in
+  async changePassword(_oldPassword: string, newPassword: string) {
+    const client = createBrowserClient();
     const { data: authData } = await client.auth.getSession();
-    if (!authData.session) {
-      throw new Error('Not authenticated');
-    }
-
-    // Update to new password
-    const { data, error } = await client.auth.updateUser({
-      password: newPassword,
-    });
-
+    if (!authData.session) throw new Error('Not authenticated');
+    const { data, error } = await client.auth.updateUser({ password: newPassword });
     if (error) throw error;
     return data;
   },
 
-  // Client-side methods
   getBrowserClient() {
     return createBrowserClient();
   },

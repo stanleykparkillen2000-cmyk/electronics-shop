@@ -6,27 +6,26 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatPrice(price: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(price);
+  return `RWF ${new Intl.NumberFormat('en-RW', { minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.round(price))}`;
 }
 
 export function formatDate(date: string | Date): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-RW', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'Africa/Kigali',
   }).format(new Date(date));
 }
 
 export function formatDateTime(date: string | Date): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-RW', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: 'Africa/Kigali',
   }).format(new Date(date));
 }
 
@@ -45,9 +44,9 @@ export function calculateTax(subtotal: number, taxRate: number = 0.08): number {
   return Math.round(subtotal * taxRate * 100) / 100;
 }
 
-export function calculateShipping(subtotal: number, freeShippingThreshold: number = 100): number {
+export function calculateShipping(subtotal: number, freeShippingThreshold: number = 100000): number {
   if (subtotal >= freeShippingThreshold) return 0;
-  return 10;
+  return 5000;
 }
 
 export function truncateText(text: string, length: number): string {

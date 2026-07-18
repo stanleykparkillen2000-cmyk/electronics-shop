@@ -481,11 +481,8 @@ async function seed() {
           ...productDef,
           category_id: categoryId,
           is_available: true,
-          rating: Math.random() * 1.5 + 3.5, // Random rating between 3.5 and 5
+          rating: Math.random() * 1.5 + 3.5,
           review_count: Math.floor(Math.random() * 200) + 10,
-          discount_price: productDef.discount_percentage
-            ? productDef.price * (1 - productDef.discount_percentage / 100)
-            : undefined,
         })
         .select();
 

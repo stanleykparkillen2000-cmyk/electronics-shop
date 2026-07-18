@@ -46,7 +46,9 @@ export default function LoginPage() {
           setProfile(profile);
         }
         toast.success('Signed in successfully');
-        router.push('/');
+        const redirectParam = new URLSearchParams(window.location.search).get('redirect');
+        const destination = redirectParam || (profile?.role === 'admin' ? '/admin/dashboard' : '/');
+        router.push(destination);
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to sign in';
